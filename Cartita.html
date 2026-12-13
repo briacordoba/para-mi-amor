@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo Mejor que Me Pasó</title>
+<meta property="og:title" content="Lo Mejor que Me Pasó">
+<style>body{margin:0}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Karla:wght@400;700&display=swap">
+<style>
+/* Mesa de noche, una hoja y una vela, todo en una pantalla. Un solo tema (noche) a propósito. */
+:root{
+  color-scheme:dark;
+  --noche:#17121f;
+  --papel:#f0e4c6;
+  --borde:#c9ae78;
+  --tinta:#43220d;
+  --limon:#94742c;
+  --llama:#ffb347;
+  --texto:#efe5d6;
+  --manuscrita:'Caveat','Segoe Script',cursive;
+  --ui:'Karla',system-ui,sans-serif;
+}
+html,body{height:100%}
+body{background:var(--noche);color:var(--texto);font-family:var(--ui)}
+*{box-sizing:border-box}
+
+#mesa{
+  position:relative;min-height:100%;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding-block:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  cursor:grab;
+}
+#hoja{
+  width:100%;max-width:430px;
+  background:var(--papel);color:var(--tinta);
+  border-radius:4px;
+  box-shadow:inset 0 0 46px var(--borde),0 14px 34px rgba(0,0,0,.5);
+  padding:14px 20px 16px;
+  font-family:var(--manuscrita);font-weight:500;text-align:center;
+  font-size:clamp(16px,min(5.4vw,3.1vh),24px);line-height:1.35;
+}
+h1{margin:0 0 .35em;font-size:1.7em;line-height:1.1;text-wrap:balance}
+.estrofa{margin:0 0 .7em}
+.verso{display:block;text-wrap:balance}
+.palabra{display:inline-block;white-space:nowrap}
+.l{display:inline-block;color:var(--limon);opacity:.06;transition:color .5s,opacity .15s}
+#final{position:relative;width:min(240px,88%,31vh);width:min(240px,88%,31dvh);aspect-ratio:40/34;margin:.2em auto 0}
+#final svg{position:absolute;inset:0;width:100%;height:100%;fill:#a3302a;fill-opacity:0;stroke:#8c2f23;stroke-width:.7;stroke-opacity:.14;stroke-dasharray:1.5 1.5;transition:fill-opacity 1s,stroke-opacity 1s}
+#mensaje{position:absolute;inset:14% 6% auto;margin:0;color:#fff6e6;font-weight:700;font-size:1.2em;line-height:1.15;opacity:0;transition:opacity 1s .5s}
+#mensaje span{display:block}
+.fin #final svg{fill-opacity:1;stroke-opacity:1;stroke-dasharray:none}
+.fin #mensaje{opacity:1}
+.fin #final{animation:latido 1.3s ease-in-out .4s 3}
+@keyframes latido{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.06)}}
+
+#pie{width:100%;max-width:430px;min-height:96px;padding-right:76px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;position:relative;z-index:4}
+#pista{margin:0;font-size:15px;line-height:1.4;text-wrap:balance}
+button{font:700 14px var(--ui);color:var(--texto);background:transparent;border:1px solid rgba(239,229,214,.45);border-radius:999px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--llama);outline-offset:3px}
+
+#luz{
+  position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity 1.5s;
+  background:radial-gradient(circle at var(--x,80%) var(--y,85%),rgba(255,176,70,.30) 0,rgba(255,150,50,.08) 100px,rgba(14,8,22,.34) 300px);
+}
+.fin #luz{opacity:.35}
+#vela{position:absolute;left:0;top:0;width:60px;height:124px;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+#vela.volviendo{transition:transform .7s ease}
+#llama{transform-origin:30px 40px;animation:titila .9s ease-in-out infinite alternate}
+@keyframes titila{
+  0%{transform:scale(1,1) rotate(-2deg)}
+  50%{transform:scale(.94,1.08) rotate(1.5deg)}
+  100%{transform:scale(1.04,.95) rotate(-.5deg)}
+}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-height:520px){
+  #hoja{max-width:720px}
+  #poema{display:grid;grid-template-columns:repeat(3,auto);gap:0 18px;justify-content:center;font-size:.85em}
+}
+@media (prefers-reduced-motion:reduce){
+  #llama{animation:none}
+  .l,#final svg,#mensaje,#vela.volviendo,#luz{transition:none}
+  .fin #final{animation:none}
+}
+</style>
+
+</head>
+<body>
+<main id="mesa">
+  <article id="hoja" aria-hidden="true">
+    <h1 id="titulo"></h1>
+    <div id="poema"></div>
+    <div id="final">
+      <svg viewBox="0 1 40 34" aria-hidden="true"><path d="M20 34C9 26 1.500 19 1.500 11.500C1.500 5.500 6 2 11 2c4 0 7.200 2.200 9 5.500C21.800 4.200 25 2 29 2c5 0 9.500 3.500 9.500 9.500C38.500 19 31 26 20 34Z"/></svg>
+      <p id="mensaje"></p>
+    </div>
+  </article>
+  <div class="solo-lector" id="lector"></div>
+  <div id="pie">
+    <p id="pista" aria-live="polite"></p>
+    <button id="boton" type="button">Mostrar todo</button>
+  </div>
+  <div id="luz"></div>
+  <div id="vela" aria-hidden="true">
+    <svg width="60" height="124" viewBox="0 0 60 124">
+      <g id="llama">
+        <path d="M30 3C38 15 43 23 43 29c0 8-6 13-13 13s-13-5-13-13C17 23 22 15 30 3Z" fill="#ffa62e"/>
+        <path d="M30 17c4 7 7 11 7 15c0 5-3 8-7 8s-7-3-7-8c0-4 3-8 7-15Z" fill="#ffe9a3"/>
+      </g>
+      <path d="M30 38v10" stroke="#2a1a10" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M18 49q12-5 24 0v62H18Z" fill="#f7f0df"/>
+      <path d="M34 48q8 0 8 3v60h-8Z" fill="#d8ccb0"/>
+      <path d="M18 50v16q0 5 3.500 5t3.500-5V47Z" fill="#fffaf0"/>
+      <ellipse cx="30" cy="113" rx="27" ry="7" fill="#b98a3e"/>
+      <ellipse cx="30" cy="111" rx="17" ry="3.500" fill="#e0b566"/>
+    </svg>
+  </div>
+</main>
+
+<script>
+// Textos de la carta: se cambian acá.
+const CARTA = {
+  titulo: "Lo Mejor que Me Pasó",
+  estrofas: [
+    ["Yo estaba perdido en la oscuridad,",
+     "hasta que apareciste como una\u00a0🕯️",
+     "que con su luz abrazó mi corazón\u00a0❤️‍🔥"],
+    ["Gracias por hacer mi vida mejor\u00a0🫂,",
+     "porque a tu lado me siento más seguro",
+     "en este\u00a0🌎 tan oscuro."]
+  ],
+  corazon: ["TE AMO", "CON TODO MI", "CORAZÓN 💓"]
+};
+
+const $ = id => document.getElementById(id);
+const mesa = $("mesa"), hoja = $("hoja"), vela = $("vela"), pista = $("pista"), boton = $("boton");
+const letras = [];
+const PISTA_INICIAL = "Esta carta está escrita con tinta invisible. Arrastrá la vela por el papel.";
+let fx = 0, fy = 0, radio = 70, sostenida = false, usada = false, fin = false, antes = 0;
+
+const segmentador = window.Intl && Intl.Segmenter ? new Intl.Segmenter("es") : null;
+const separar = t => segmentador ? Array.from(segmentador.segment(t), g => g.segment) : [t];
+
+function escribir(destino, texto){
+  texto.split(" ").forEach((palabra, i) => {
+    if (i) destino.append(" ");
+    const p = document.createElement("span");
+    p.className = "palabra";
+    for (const c of separar(palabra)){
+      const s = document.createElement("span");
+      s.className = "l";
+      s.textContent = c;
+      p.append(s);
+      letras.push({ el: s, h: 0, x: 0, y: 0 });
+    }
+    destino.append(p);
+  });
+}
+
+$("titulo").textContent = CARTA.titulo;
+CARTA.estrofas.forEach(versos => {
+  const e = document.createElement("p");
+  e.className = "estrofa";
+  versos.forEach(v => {
+    const linea = document.createElement("span");
+    linea.className = "verso";
+    escribir(linea, v);
+    e.append(linea);
+  });
+  $("poema").append(e);
+});
+CARTA.corazon.forEach(t => {
+  const s = document.createElement("span");
+  s.textContent = t;
+  $("mensaje").append(s);
+});
+$("lector").textContent = [CARTA.titulo, ...CARTA.estrofas.flat(), ...CARTA.corazon].join(" ");
+pista.textContent = PISTA_INICIAL;
+
+function pintar(l){
+  l.el.style.opacity = (0.06 + 0.94 * l.h).toFixed(3);
+  l.el.style.color = l.h > 0.7 ? "var(--tinta)" : l.h > 0 ? "#9c5512" : "";
+}
+
+function poner(x, y){
+  fx = x; fy = y;
+  vela.style.transform = `translate(${x - 30}px, ${y - 26}px)`;
+  mesa.style.setProperty("--x", x + "px");
+  mesa.style.setProperty("--y", y + "px");
+}
+
+function reposo(){
+  const m = mesa.getBoundingClientRect(), p = $("pie").getBoundingClientRect();
+  poner(p.right - m.left - 34, Math.min(p.top - m.top + 24, m.height - 100));
+}
+
+function medir(){
+  const m = mesa.getBoundingClientRect();
+  for (const l of letras){
+    const r = l.el.getBoundingClientRect();
+    l.x = r.left + r.width / 2 - m.left;
+    l.y = r.top + r.height / 2 - m.top;
+  }
+  radio = Math.max(62, Math.min(95, hoja.offsetWidth * 0.2));
+  if (!usada) reposo();
+}
+
+function guardar(){
+  sostenida = false; usada = false;
+  vela.classList.add("volviendo");
+  reposo();
+}
+
+function terminar(){
+  fin = true;
+  guardar();
+  for (const l of letras){ l.h = 1; pintar(l); }
+  mesa.classList.add("fin");
+  pista.textContent = "Listo. Todo esto es para vos.";
+  boton.textContent = "Volver a esconder";
+}
+
+function reiniciar(){
+  fin = false;
+  for (const l of letras){ l.h = 0; pintar(l); }
+  mesa.classList.remove("fin");
+  pista.textContent = PISTA_INICIAL;
+  boton.textContent = "Mostrar todo";
+  guardar();
+}
+
+function calentar(ahora){
+  if (!sostenida) return;
+  const dt = Math.min(0.05, Math.max(0, (ahora - antes) / 1000));
+  antes = ahora;
+  let listas = 0;
+  for (const l of letras){
+    const d = Math.hypot(l.x - fx, l.y - fy);
+    if (d < radio && l.h < 1){
+      l.h = Math.min(1, l.h + dt * 4.5 * (1 - d / radio));
+      pintar(l);
+    }
+    if (l.h > 0.55) listas++;
+  }
+  if (!fin && listas / letras.length > 0.9) terminar();
+  requestAnimationFrame(calentar);
+}
+
+// La llama va por encima del dedo, así no tapa las letras.
+function mover(ev){
+  const m = mesa.getBoundingClientRect();
+  poner(ev.clientX - m.left, ev.clientY - m.top - 68);
+}
+
+mesa.addEventListener("pointerdown", ev => {
+  if (ev.target === boton || !ev.isPrimary) return;
+  mesa.setPointerCapture(ev.pointerId);
+  vela.classList.remove("volviendo");
+  medir();
+  usada = true; sostenida = true; antes = performance.now();
+  mover(ev);
+  requestAnimationFrame(calentar);
+});
+mesa.addEventListener("pointermove", ev => { if (sostenida && ev.isPrimary) mover(ev); });
+const soltar = () => { if (sostenida) guardar(); };
+mesa.addEventListener("pointerup", soltar);
+mesa.addEventListener("pointercancel", soltar);
+boton.addEventListener("click", () => fin ? reiniciar() : terminar());
+
+addEventListener("resize", medir);
+medir();
+document.fonts && document.fonts.ready.then(medir);
+</script>
+</body>
+</html>
